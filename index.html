@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云上博物馆预约系统</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="top-line">
+        <span>开放时间 09:00-17:00（16:30停止入馆）</span>
+        <span>周一闭馆 · 实名预约 · 免费参观</span>
+      </div>
+      <div class="main-nav">
+        <button class="brand" type="button" data-view="home" aria-label="返回首页">
+          <span class="seal">博</span>
+          <span>
+            <strong>云上博物馆</strong>
+            <small>YunShang Museum</small>
+          </span>
+        </button>
+        <nav aria-label="主导航">
+          <button class="active" type="button" data-view="home">首页</button>
+          <button type="button" data-view="exhibitions">展览</button>
+          <button type="button" data-view="visit">参观</button>
+          <button type="button" data-view="booking">预约</button>
+          <button type="button" data-view="news">资讯</button>
+          <button type="button" data-view="team">分工</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="museum-stage">
+      <section class="view active" id="homeView" data-title="首页">
+        <article class="home-hero">
+          <img src="assets/museum-hero.png" alt="博物馆展厅" />
+          <div class="hero-mask"></div>
+          <div class="hero-text">
+            <p>数字化课程设计作品</p>
+            <h1>博物馆预约与展览资源管理系统</h1>
+            <span>以 C 语言为主体框架，结合网页端展示预约入口、展览信息、参观公告与预约记录。</span>
+            <div class="hero-actions">
+              <button type="button" data-view="booking">进入预约</button>
+              <button type="button" data-view="exhibitions">最新展览</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="home-side">
+          <section class="notice-card">
+            <div class="section-head">
+              <p>公告</p>
+              <button type="button" data-view="news">更多</button>
+            </div>
+            <ul>
+              <li>端午假期预约通道开放，建议提前一天预约。</li>
+              <li>临时展厅实行分时入馆，请按预约时段到馆。</li>
+              <li>团队参观需由负责人统一填写预约信息。</li>
+            </ul>
+          </section>
+          <section class="visit-card">
+            <b>今日余票</b>
+            <strong id="totalTickets">299</strong>
+            <span>预约记录 <em id="orderCount">0</em> 条</span>
+            <button type="button" data-view="booking">立即预约</button>
+          </section>
+        </aside>
+
+        <section class="quick-entries">
+          <button type="button" data-view="exhibitions">
+            <b>最新展览</b>
+            <span>查看展览地点、类型与余票</span>
+          </button>
+          <button type="button" data-view="visit">
+            <b>参观指南</b>
+            <span>开放时间、入馆流程、路线推荐</span>
+          </button>
+          <button type="button" data-view="booking">
+            <b>预约入口</b>
+            <span>填写参观人信息并生成预约码</span>
+          </button>
+          <button type="button" data-view="team">
+            <b>汇报分工</b>
+            <span>四人四模块，便于期末展示</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="view" id="exhibitionsView" data-title="展览">
+        <div class="page-title">
+          <p>Exhibitions</p>
+          <h2>最新展览</h2>
+          <span>参考博物馆官网的展览栏目，突出展览名称、地点、类型与开放信息。</span>
+        </div>
+        <div class="exhibition-layout">
+          <div class="featured-exhibit" id="featuredExhibit"></div>
+          <div class="exhibit-list" id="exhibitList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="visitView" data-title="参观">
+        <div class="page-title">
+          <p>Visit Guide</p>
+          <h2>参观指南</h2>
+          <span>将“开馆时间、入馆须知、路线推荐”做成汇报时可讲清楚的服务流程。</span>
+        </div>
+        <div class="guide-grid">
+          <article>
+            <b>01</b>
+            <h3>预约入馆</h3>
+            <p>游客在线选择展览、日期和入馆时段，提交后生成预约码。</p>
+          </article>
+          <article>
+            <b>02</b>
+            <h3>核验身份</h3>
+            <p>到馆后凭手机号、预约码或有效身份证件完成核验。</p>
+          </article>
+          <article>
+            <b>03</b>
+            <h3>分区参观</h3>
+            <p>按展厅推荐路线参观，避免人流在热门展厅聚集。</p>
+          </article>
+          <article>
+            <b>04</b>
+            <h3>记录留存</h3>
+            <p>系统保存预约记录，为余票统计和后续管理提供数据依据。</p>
+          </article>
+        </div>
+        <div class="map-panel">
+          <span>推荐路线</span>
+          <strong>入口大厅 → 临时展厅 → 常设展厅 → 文创区 → 出口</strong>
+        </div>
+      </section>
+
+      <section class="view" id="bookingView" data-title="预约">
+        <div class="booking-page">
+          <section class="booking-form-panel">
+            <div class="page-title small">
+              <p>Reservation</p>
+              <h2>参观预约</h2>
+            </div>
+            <form id="bookingForm">
+              <label>
+                <span>参观展览</span>
+                <select id="exhibitSelect"></select>
+              </label>
+              <div class="form-row">
+                <label>
+                  <span>参观日期</span>
+                  <input id="visitDate" type="date" required />
+                </label>
+                <label>
+                  <span>入馆时段</span>
+                  <select id="timeSlot">
+                    <option>09:00-10:30</option>
+                    <option>10:30-12:00</option>
+                    <option>13:30-15:00</option>
+                    <option>15:00-16:30</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label>
+                  <span>预约姓名</span>
+                  <input id="visitorName" placeholder="请输入真实姓名" required />
+                </label>
+                <label>
+                  <span>参观人数</span>
+                  <input id="peopleCount" type="number" min="1" max="5" value="1" required />
+                </label>
+              </div>
+              <label>
+                <span>手机号码</span>
+                <input id="phoneNumber" inputmode="tel" maxlength="11" placeholder="请输入 11 位手机号" required />
+              </label>
+              <button class="submit-button" type="submit">提交预约</button>
+            </form>
+          </section>
+          <aside class="ticket-panel">
+            <span>电子预约凭证</span>
+            <h3 id="ticketMuseum">故宫文物展</h3>
+            <p id="ticketInfo">提交预约后生成参观信息。</p>
+            <strong id="ticketCode">MS-READY</strong>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="newsView" data-title="资讯">
+        <div class="page-title">
+          <p>News</p>
+          <h2>综合资讯</h2>
+          <span>采用官网常见“快讯 + 公告 + 活动预告”的栏目结构。</span>
+        </div>
+        <div class="news-grid">
+          <article><time>06-01</time><h3>“文明之光”常设展更新重点展品说明</h3><p>新增青铜器、陶器、书画精品导览内容。</p></article>
+          <article><time>06-03</time><h3>端午假期延时开放公告</h3><p>部分展厅将根据预约人数进行分流引导。</p></article>
+          <article><time>06-05</time><h3>志愿讲解服务招募</h3><p>面向高校学生开放讲解志愿者体验岗位。</p></article>
+          <article><time>06-08</time><h3>数字导览系统上线试运行</h3><p>支持参观路线推荐、展览资讯与预约核验。</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="teamView" data-title="分工">
+        <div class="page-title">
+          <p>Team</p>
+          <h2>四人汇报分工</h2>
+          <span>围绕 C 语言主体框架拆分四大板块，每个人都有清楚的讲解重点。</span>
+        </div>
+        <div class="team-grid">
+          <article><b>01</b><h3>数据结构</h3><p>负责 Museum、Booking 结构体，讲清楚数据字段和初始化方式。</p></article>
+          <article><b>02</b><h3>展览管理</h3><p>负责展览列表、详情查询、搜索和余票统计函数。</p></article>
+          <article><b>03</b><h3>预约业务</h3><p>负责预约创建、输入校验、余票扣减、预约记录保存。</p></article>
+          <article><b>04</b><h3>界面展示</h3><p>负责 EasyX 界面、网页展示、GSAP 交互动画与汇报演示。</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="ordersView" data-title="预约记录">
+        <div class="page-title">
+          <p>Records</p>
+          <h2>预约记录</h2>
+        </div>
+        <div class="record-panel">
+          <button id="clearOrders" type="button">清空记录</button>
+          <div id="ordersList" class="orders-list"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

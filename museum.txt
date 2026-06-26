@@ -1,0 +1,5 @@
+# museums: id|name|hall|theme|date|openTime|introduction|tickets|totalTickets|popularity
+1|silk and road|1|特别展|2026-01-01|09:00-17:00|管理员创建的新展馆。|94|100|0
+2|western history|2|特别展|2026-01-01|09:00-17:00|管理员创建的新展馆。|96|100|0
+3|development|3|特别展|2026-01-01|09:00-17:00|管理员创建的新展馆。|96|100|0
+4|qq|qq|特别展|1|09:00-17:00|管理员创建的新展馆。|1|1|0
